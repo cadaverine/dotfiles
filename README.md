@@ -12,7 +12,7 @@ Personal CLI environment for Ubuntu servers. One command bootstraps:
 ## Install on a fresh server
 
 ```bash
-git clone https://github.com/<USER>/dotfiles.git ~/dotfiles
+git clone https://github.com/cadaverine/dotfiles.git ~/dotfiles
 ~/dotfiles/install.sh
 exec zsh
 ```
