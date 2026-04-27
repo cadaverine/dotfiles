@@ -1,0 +1,58 @@
+format = """
+$hostname$directory$git_branch$git_status$python${custom.gpu}${custom.ram}${custom.load}$cmd_duration$status
+$character
+"""
+
+[hostname]
+format = "[$hostname](bold black) "
+trim_at = "."
+
+[directory]
+style = "bold blue"
+truncation_length = 2
+
+[git_branch]
+format = "[$branch](bold magenta) "
+
+[git_status]
+format = "[$modified$staged$untracked$ahead_behind](bold red) "
+modified = "*"
+staged = "+"
+untracked = "?"
+ahead = "⇡"
+behind = "⇣"
+
+[python]
+format = "[py:$virtualenv](bold green) "
+detect_extensions = []
+detect_files = []
+detect_folders = []
+
+# --- GPU ---
+[custom.gpu]
+command = "nvidia-smi --query-gpu=utilization.gpu,temperature.gpu --format=csv,noheader,nounits | awk -F', ' '{printf \"gpu:%s%% temp:%s°C\", $1, $2}'"
+when = "command -v nvidia-smi >/dev/null 2>&1"
+format = "[$output](bold blue) "
+
+# --- RAM ---
+[custom.ram]
+command = "free -g | awk '/Mem:/ {printf \"ram:%s/%sG\", $3, $2}'"
+when = "command -v free >/dev/null 2>&1"
+format = "[$output](green) "
+
+# --- LOAD ---
+[custom.load]
+command = "awk '{printf \"load:%s\", $1}' /proc/loadavg"
+when = "test -r /proc/loadavg"
+format = "[$output](bold cyan) "
+
+[cmd_duration]
+min_time = 3000
+format = "[$duration](black) "
+
+[status]
+format = "[x$status](red) "
+
+[character]
+success_symbol = "[❯](green)"
+error_symbol = "[❯](red)"
